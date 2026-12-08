@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { flushSync } from "react-dom";
 
 const query = "(prefers-color-scheme: dark)";
-const colors = { light: "#f1f1ec", dark: "#110c17" };
+const colors = { light: "#faf9f7", dark: "#0f0f11" };
 const storedTheme = () => {
   try {
     return localStorage.getItem("theme");
@@ -28,42 +27,14 @@ export function useTheme() {
     media.addEventListener("change", follow);
     return () => media.removeEventListener("change", follow);
   }, []);
-
-  // A square wipe grows out of the toggle, in the brand's own geometry.
-  const toggle = (origin) => {
+  const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
     try {
       localStorage.setItem("theme", next);
     } catch {
       /* The choice still applies for this visit. */
     }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!document.startViewTransition || reduce || !origin) {
-      setTheme(next);
-      return;
-    }
-    const box = origin.getBoundingClientRect();
-    const transition = document.startViewTransition(() => {
-      flushSync(() => setTheme(next));
-      document.documentElement.dataset.theme = next;
-    });
-    transition.ready
-      .then(() => {
-        const right = window.innerWidth - box.right;
-        const bottom = window.innerHeight - box.bottom;
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `inset(${box.top}px ${right}px ${bottom}px ${box.left}px)`,
-              "inset(0px 0px 0px 0px)",
-            ],
-          },
-          { duration: 650, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
-        );
-      })
-      .catch(() => {
-        /* The browser skipped the transition; the theme has still changed. */
-      });
+    setTheme(next);
   };
   return [theme, toggle];
 }

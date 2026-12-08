@@ -1,4 +1,4 @@
-// Content drawn from the existing portfolio and its downloadable CV.
+// Content drawn from the CV. Plain data; the components decide how it reads.
 // Asset paths are relative to import.meta.env.BASE_URL.
 
 export const profile = {
@@ -6,9 +6,8 @@ export const profile = {
   shortName: "Ryyan Rashid",
   initials: "MR",
   role: "AI/ML Engineer · Software Engineer",
-  headline: "Intelligence, engineered for the real world.",
   summary:
-    "I build dependable intelligent systems, production software, and research tools, from machine learning and real-time C++ systems to products people use every day.",
+    "I build machine learning systems, real-time C++ software, and full-stack products. I am a research assistant at Khalifa University, working on unmanned traffic management, and I design and maintain a production financial-operations platform used daily by a charitable trust.",
   location: "Abu Dhabi, UAE",
   email: "ryyan.rashid01@gmail.com",
   phone: "+971 58 542 4229",
@@ -26,16 +25,11 @@ export const profile = {
 export const projects = [
   {
     id: "act",
+    status: "live",
+    period: "2024 —",
     title: "ACT Operations Platform",
-    category: "Production systems",
+    category: "Production platform",
     organization: "Aamina Charitable Trust",
-    discipline: "software",
-    detections: [
-      { label: "headline", score: "0.99", x: 6.9, y: 21.1, w: 40.3, h: 31.7 },
-      { label: "illustration", score: "0.96", x: 59.9, y: 25.8, w: 30.7, h: 48.1 },
-      { label: "cta.donate", score: "0.98", x: 81.4, y: 2.4, w: 11.3, h: 5.8 },
-      { label: "impact_metrics", score: "0.97", x: 7.8, y: 89.6, w: 84.4, h: 10 },
-    ],
     description:
       "A financial-operations platform connecting beneficiary accounts, donations, payments, approvals, and reconciliation, with a public accountability site.",
     outcome:
@@ -59,16 +53,11 @@ export const projects = [
   },
   {
     id: "prism",
+    status: "live",
+    period: "2025 —",
     title: "PRISM",
-    category: "Autonomous systems",
+    category: "Research simulator",
     organization: "Khalifa University",
-    discipline: "research",
-    detections: [
-      { label: "monitoring_zone", score: "0.98", x: 52.2, y: 32.4, w: 24.6, h: 39.6 },
-      { label: "processing_time", score: "0.95", x: 1.3, y: 17, w: 24.2, h: 36.1 },
-      { label: "track", score: "0.97", x: 73.3, y: 42, w: 3.3, h: 4.4 },
-      { label: "track", score: "0.96", x: 62.2, y: 68.7, w: 2.8, h: 3.8 },
-    ],
     description:
       "A UTM research simulator for configuring missions, evaluating risk, and inspecting live timing and airspace-conformance signals.",
     outcome:
@@ -87,16 +76,11 @@ export const projects = [
   },
   {
     id: "conformance",
+    status: "research",
+    period: "2025 —",
     title: "UAS Conformance Monitoring",
-    category: "Autonomous systems",
+    category: "Real-time systems",
     organization: "Khalifa University",
-    discipline: "research",
-    detections: [
-      { label: "remote_id", score: "0.98", x: 5, y: 40.2, w: 20.8, h: 6.1 },
-      { label: "correlator", score: "0.97", x: 5, y: 57.8, w: 22.2, h: 23.3 },
-      { label: "exclusion_zone", score: "0.96", x: 53.6, y: 64.4, w: 13.9, h: 17.8 },
-      { label: "spatial_violation", score: "0.99", x: 76.4, y: 57.9, w: 18.6, h: 4.9 },
-    ],
     description:
       "A modular C++ decision engine that correlates aircraft evidence and evaluates identity, authorization, trajectories, and 3D airspace constraints in real time.",
     outcome:
@@ -118,16 +102,11 @@ export const projects = [
   },
   {
     id: "taqyeem",
+    status: "live",
+    period: "2025 —",
     title: "Taqyeem",
-    category: "Production systems",
+    category: "Production platform",
     organization: "Khalifa University",
-    discipline: "software",
-    detections: [
-      { label: "headline", score: "0.99", x: 10.4, y: 28.3, w: 31.6, h: 19.7 },
-      { label: "review_card", score: "0.98", x: 48.5, y: 32.4, w: 40.9, h: 34.4 },
-      { label: "flag.unsatisfied", score: "0.96", x: 81.4, y: 52, w: 7.4, h: 3.3 },
-      { label: "cta", score: "0.97", x: 10.6, y: 64.6, w: 10.6, h: 4.9 },
-    ],
     description:
       "An outcome-based education platform connecting course assessment, CLO-PLO analysis, student feedback, and administrative approvals.",
     outcome: "Connected assessment and quality-assurance workflows.",
@@ -144,16 +123,11 @@ export const projects = [
   },
   {
     id: "intellibin",
+    status: "prototype",
+    period: "2026",
     title: "IntelliBin",
-    category: "Machine intelligence",
+    category: "Machine learning",
     organization: "Khalifa University",
-    discipline: "ai",
-    detections: [
-      { label: "input_frame", score: "0.99", x: 5, y: 35.6, w: 22.9, h: 36.7 },
-      { label: "backbone_a", score: "0.97", x: 37.6, y: 32.2, w: 19, h: 16.7 },
-      { label: "backbone_b", score: "0.96", x: 37.6, y: 61.1, w: 19, h: 16.7 },
-      { label: "output.4cls", score: "0.98", x: 78.6, y: 41.1, w: 16.4, h: 28.9 },
-    ],
     description:
       "An AI-driven waste-segregation system pairing a dual-backbone classification model with a functional prototype.",
     outcome: "Four-category waste classification. Presented at WFES 2026.",
@@ -170,16 +144,11 @@ export const projects = [
   },
   {
     id: "wordle",
+    status: "live",
+    period: "2024",
     title: "Wordle Solver",
-    category: "Algorithms and interaction",
+    category: "Algorithms",
     organization: "Personal project",
-    discipline: "software",
-    detections: [
-      { label: "board", score: "0.99", x: 23.1, y: 27.4, w: 22.8, h: 43.9 },
-      { label: "best_guess", score: "0.98", x: 62.9, y: 10.8, w: 29.9, h: 13.2 },
-      { label: "ranked_list", score: "0.97", x: 64.6, y: 50.6, w: 26.5, h: 24.6 },
-      { label: "keyboard", score: "0.99", x: 15.8, y: 80.9, w: 37.4, h: 16 },
-    ],
     description:
       "A browser-based solver that ranks an 8,888-word corpus by information gain, frequency, and commonness while keeping the interface responsive.",
     outcome: "8,888 words ranked without blocking the interface.",
@@ -204,11 +173,7 @@ export const projects = [
   },
 ];
 
-// Tag colours and names follow these three disciplines.
-export const disciplineNames = { ai: "AI", software: "Software", research: "Research" };
 
-// Order of the 3D project cards in the hero.
-export const heroProjectIds = ["act", "prism", "intellibin", "conformance", "taqyeem", "wordle"];
 
 export const experience = [
   {
@@ -281,13 +246,6 @@ export const research = [
     image: "assets/portfolio/hydrogel-diagram.webp",
     imageAlt:
       "Concept diagram: a porous structure is segmented into pores, measured as a pore-size distribution and porosity, and fed to SVR, XGBR, MLR and neural-network models",
-    discipline: "research",
-    detections: [
-      { label: "segmentation", score: "0.97", x: 23.2, y: 28, w: 18.1, h: 57.8 },
-      { label: "size_distribution", score: "0.96", x: 46.9, y: 32.2, w: 18.8, h: 22.2 },
-      { label: "porosity", score: "0.98", x: 46.9, y: 61.6, w: 18.8, h: 5 },
-      { label: "model", score: "0.99", x: 72.2, y: 53.7, w: 18.8, h: 4.9 },
-    ],
     projectIds: [],
     links: [],
   },
