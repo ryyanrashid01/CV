@@ -1,66 +1,88 @@
 import { projects } from "@/data/portfolio";
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+const find = (id) => projects.find((project) => project.id === id);
 
-// Only genuine product captures exist, so only these four lead with an image.
-const featuredIds = ["act", "prism", "taqyeem", "wordle"];
-const featured = featuredIds.map((id) => projects.find((project) => project.id === id));
-const rest = projects.filter((project) => !featuredIds.includes(project.id));
+const lead = find("act");
+const secondary = ["prism", "taqyeem", "wordle"].map(find);
+const briefs = ["conformance", "intellibin"].map(find);
 
-function Links({ links }) {
-  if (!links.length) return null;
+function Jumps({ project }) {
+  if (!project.links.length) return null;
   return (
-    <div className="links">
-      {links.map((link) => (
-        <a className="link" key={link.href} href={link.href} target="_blank" rel="noreferrer noopener">
-          {link.label} &#8599;
+    <p className="jumps">
+      {project.links.map((link) => (
+        <a className="jump" key={link.href} href={link.href} target="_blank" rel="noreferrer noopener">
+          {link.label}
         </a>
       ))}
-    </div>
+    </p>
   );
 }
 
 export default function Work() {
   return (
     <section id="work">
-      <div className="wrap">
-        <div className="sec-head">
-          <h2>Selected work</h2>
-          <p className="label">01</p>
-        </div>
+      <div className="flag">
+        <h2>Selected work</h2>
+      </div>
 
-        {featured.map((project) => (
-          <article className="proj" key={project.id}>
-            <figure>
-              <img src={asset(project.image)} alt={project.imageAlt} loading="lazy" />
-            </figure>
-            <div className="proj-head">
-              <h3>{project.title}</h3>
-              <p className="year">{project.period}</p>
-            </div>
-            <p className="desc">{project.description}</p>
-            <div className="foot">
-              <p className="stack">
-                {project.organization} &middot; {project.tech.join(", ")}
-              </p>
-              <Links links={project.links} />
-            </div>
-          </article>
-        ))}
-
-        <div className="compact">
-          <p className="label">Also built</p>
-          {rest.map((project) => (
-            <article className="compact-row" key={project.id}>
-              <h3>{project.title}</h3>
-              <p className="year">{project.period}</p>
-              <p className="desc">{project.description}</p>
-              <p className="stack">
-                {project.organization} &middot; {project.tech.join(", ")}
-              </p>
-            </article>
+      <article style={{ paddingBottom: "26px", borderBottom: "3px double var(--ink)" }}>
+        <figure className="cut">
+          <img src={asset(lead.image)} alt={lead.imageAlt} loading="lazy" />
+          <span className="screen" aria-hidden="true" />
+          <figcaption>
+            {lead.imageAlt} &mdash; {lead.organization}.
+          </figcaption>
+        </figure>
+        <h3 className="hed second">{lead.title}</h3>
+        <p className="deck">{lead.description}</p>
+        <p className="byline caps">
+          {lead.organization} &middot; {lead.period} &middot; {lead.tech.join(", ")}
+        </p>
+        <div className="cols three">
+          {lead.details.map((detail) => (
+            <p key={detail}>{detail}</p>
           ))}
         </div>
+        <Jumps project={lead} />
+      </article>
+
+      <div className="stories">
+        {secondary.map((project) => (
+          <article key={project.id}>
+            <figure className="cut">
+              <img src={asset(project.image)} alt={project.imageAlt} loading="lazy" />
+              <span className="screen" aria-hidden="true" />
+            </figure>
+            <h3 className="hed small">{project.title}</h3>
+            <p className="deck" style={{ fontSize: "14px" }}>
+              {project.description}
+            </p>
+            <p className="byline caps">
+              {project.organization} &middot; {project.period}
+            </p>
+            <Jumps project={project} />
+          </article>
+        ))}
+      </div>
+
+      <div className="briefs">
+        <p className="caps" style={{ marginBottom: "6px" }}>
+          In brief
+        </p>
+        {briefs.map((project) => (
+          <article className="brief" key={project.id}>
+            <h3 className="hed small">{project.title}</h3>
+            <p className="when caps">{project.period}</p>
+            <p className="sum">
+              {project.description}{" "}
+              <em>
+                {project.organization} &middot; {project.tech.join(", ")}.
+              </em>
+            </p>
+          </article>
+        ))}
       </div>
     </section>
   );

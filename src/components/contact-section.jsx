@@ -5,28 +5,26 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 export default function Contact() {
   return (
     <section id="contact">
-      <div className="wrap">
-        <div className="sec-head">
-          <h2>Get in touch</h2>
-          <p className="label">06</p>
-        </div>
-        <a className="contact-mail" href={`mailto:${profile.email}`}>
+      <div className="flag">
+        <h2>Correspondence</h2>
+      </div>
+      <div className="notice center classified">
+        <p className="caps">Enquiries invited</p>
+        <a className="big" href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
-        <div className="elsewhere">
+        <div className="row caps">
           {profile.links
             .filter((link) => link.label !== "Email")
             .map((link) => (
-              <a className="link" key={link.href} href={link.href} target="_blank" rel="noreferrer noopener">
-                {link.label} &#8599;
+              <a key={link.href} href={link.href} target="_blank" rel="noreferrer noopener">
+                {link.label}
               </a>
             ))}
-          <a className="link" href={asset(profile.resume)} download>
-            Download CV &#8595;
+          <a href={asset(profile.resume)} download>
+            Curriculum vitae
           </a>
-          <a className="link" href={`tel:${profile.phone.replace(/\s/g, "")}`}>
-            {profile.phone}
-          </a>
+          <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
         </div>
       </div>
     </section>

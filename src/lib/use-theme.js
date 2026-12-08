@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const query = "(prefers-color-scheme: dark)";
-const colors = { light: "#faf9f7", dark: "#0f0f11" };
+const colors = { light: "#e9e1ce", dark: "#16140f" };
 const storedTheme = () => {
   try {
     return localStorage.getItem("theme");

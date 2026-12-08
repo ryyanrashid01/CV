@@ -179,6 +179,8 @@ export const experience = [
   {
     id: "khalifa",
     organization: "Khalifa University",
+    logo: "assets/orgs/khalifa.png",
+    logoAlt: "Khalifa University emblem",
     location: "Abu Dhabi, UAE",
     roles: [
       { title: "Research Assistant", dates: "Sep 2025 - Present" },
@@ -194,6 +196,8 @@ export const experience = [
   {
     id: "aamina",
     organization: "Aamina Charitable Trust",
+    logo: "assets/orgs/aamina.svg",
+    logoAlt: "Aamina Charitable Trust logo",
     location: "Remote / Kashmir, India",
     roles: [
       {
@@ -212,6 +216,8 @@ export const experience = [
   {
     id: "harvard",
     organization: "Harvard Medical School",
+    logo: "assets/orgs/harvard.svg",
+    logoAlt: "Harvard Medical School logo",
     location: "Boston, MA, USA",
     roles: [{ title: "Research Intern", dates: "Apr 2023 - Oct 2023" }],
     points: [
@@ -263,6 +269,8 @@ export const research = [
 
 export const education = {
   institution: "Universiti Sains Malaysia",
+  logo: "assets/orgs/usm.png",
+  logoAlt: "Universiti Sains Malaysia crest",
   degree: "Bachelor of Computer Science (Honours)",
   dates: "Oct 2020 - Oct 2024",
   specialization: "Intelligent Computing (AI)",

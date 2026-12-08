@@ -4,25 +4,46 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 export default function Intro() {
   return (
-    <section id="top" className="hero">
-      <div className="wrap">
-        <h1>
-          Mohammad
-          <br />
-          Ryyan Rashid
-        </h1>
-        <div className="sub">
-          <p className="label">{profile.role}</p>
-          <p className="label">{profile.location}</p>
+    <section className="lead-story" aria-label="Introduction">
+      <div>
+        <p className="caps" style={{ color: "var(--red)" }}>
+          Abu Dhabi, United Arab Emirates
+        </p>
+        <h2 className="hed lead" style={{ marginTop: "10px" }}>
+          AI/ML Engineer &amp; Software Engineer
+        </h2>
+        <p className="byline caps">Khalifa University &middot; Aamina Charitable Trust</p>
+        <div className="cols flow">
+          <p className="drop">{profile.summary}</p>
         </div>
-        <p className="bio">{profile.summary}</p>
-        <div className="actions">
-          <a className="btn" href={asset(profile.resume)} download>
-            Download CV
-          </a>
-          <a className="btn ghost" href="#work">
-            See the work
-          </a>
+      </div>
+      <div className="aside">
+        <p className="caps">In this edition</p>
+        <div className="facts" style={{ marginTop: "10px" }}>
+          <div>
+            <span className="caps">Based in</span>
+            <span>{profile.location}</span>
+          </div>
+          <div>
+            <span className="caps">Research</span>
+            <span>Unmanned traffic management, Khalifa University</span>
+          </div>
+          <div>
+            <span className="caps">Enquiries</span>
+            <span>
+              <a className="jump" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
+            </span>
+          </div>
+          <div>
+            <span className="caps">Full record</span>
+            <span>
+              <a className="jump" href={asset(profile.resume)} download>
+                Curriculum vitae (PDF)
+              </a>
+            </span>
+          </div>
         </div>
       </div>
     </section>
